@@ -1,0 +1,112 @@
+export const productSchema = {
+  name: 'product',
+  title: 'Products',
+  type: 'document',
+  fields: [
+    {
+      name: 'title',
+      title: 'Title',
+      type: 'string',
+      validation: (Rule: any) => Rule.required(),
+    },
+    {
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
+      options: {
+        source: 'title',
+        maxLength: 96,
+      },
+      validation: (Rule: any) => Rule.required(),
+    },
+    {
+      name: 'description',
+      title: 'Description',
+      type: 'text',
+      validation: (Rule: any) => Rule.required(),
+    },
+    {
+      name: 'category',
+      title: 'Category',
+      type: 'reference',
+      to: [{ type: 'category' }],
+      validation: (Rule: any) => Rule.required(),
+    },
+    {
+      name: 'price',
+      title: 'Price (₹)',
+      type: 'number',
+      validation: (Rule: any) => Rule.required().min(0),
+    },
+    {
+      name: 'discountPrice',
+      title: 'Discount Price (₹)',
+      type: 'number',
+      validation: (Rule: any) => Rule.min(0),
+    },
+    {
+      name: 'images',
+      title: 'Images',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true } }],
+      validation: (Rule: any) => Rule.required().min(1),
+    },
+    {
+      name: 'sizes',
+      title: 'Sizes',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description: 'e.g., S, M, L, XL, XXL or Free Size',
+    },
+    {
+      name: 'inventory',
+      title: 'Inventory Count',
+      type: 'number',
+      validation: (Rule: any) => Rule.required().min(0),
+    },
+    {
+      name: 'rating',
+      title: 'Rating',
+      type: 'number',
+      validation: (Rule: any) => Rule.min(0).max(5),
+    },
+    {
+      name: 'reviewsCount',
+      title: 'Reviews Count',
+      type: 'number',
+      initialValue: 0,
+    },
+    {
+      name: 'isFeatured',
+      title: 'Featured Product',
+      type: 'boolean',
+      initialValue: false,
+    },
+    {
+      name: 'customBlouseEligible',
+      title: 'Aari Work Customization Eligible',
+      type: 'boolean',
+      initialValue: false,
+    },
+    {
+      name: 'promoEligible',
+      title: 'Coupon Code Eligible',
+      type: 'boolean',
+      initialValue: true,
+    },
+    {
+      name: 'bestSelling',
+      title: 'Best Selling',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Mark this product as a best seller — shown in filters and highlights.',
+    },
+    {
+      name: 'isFavourite',
+      title: 'Staff Favourite',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Curated staff pick — shown in the Favourites filter.',
+    },
+  ]
+};
